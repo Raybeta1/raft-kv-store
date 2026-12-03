@@ -1,0 +1,29 @@
+# 3-node cluster. Try it:
+#   docker compose up -d --build
+#   docker compose exec node1 kvctl -peers 1=node1:7000,2=node2:7000,3=node3:7000 put hello world
+#   docker compose stop node1      # kill a node (maybe the leader) and keep going
+x-node: &node
+  build: .
+  restart: unless-stopped
+
+services:
+  node1:
+    <<: *node
+    command: ["-id=1", "-peers=1=node1:7000,2=node2:7000,3=node3:7000", "-listen=:7000", "-data=/data"]
+    volumes: ["node1:/data"]
+    ports: ["7001:7000"]
+  node2:
+    <<: *node
+    command: ["-id=2", "-peers=1=node1:7000,2=node2:7000,3=node3:7000", "-listen=:7000", "-data=/data"]
+    volumes: ["node2:/data"]
+    ports: ["7002:7000"]
+  node3:
+    <<: *node
+    command: ["-id=3", "-peers=1=node1:7000,2=node2:7000,3=node3:7000", "-listen=:7000", "-data=/data"]
+    volumes: ["node3:/data"]
+    ports: ["7003:7000"]
+
+volumes:
+  node1:
+  node2:
+  node3:
