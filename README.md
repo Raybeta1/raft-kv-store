@@ -33,6 +33,8 @@ Or locally: `make build`, then start three `bin/kvserver -id N -peers 1=localhos
 
 ## Test and measure
 
+Requires Go 1.26 or newer (the version in `go.mod`).
+
 ```bash
 make test        # unit + chaos + linearizability + gRPC end-to-end tests, with -race
 make lincheck    # 50 randomized fault-injected histories checked by Porcupine
