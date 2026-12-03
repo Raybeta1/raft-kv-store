@@ -47,3 +47,5 @@ Results measured in a shared cloud container (a 3-node cluster in one process, g
 - Throughput: **~23,000 ops/s** (64 clients, 50% reads, 64 B values), p50 2.5 ms, p99 8 ms
 - Leader failover (client-visible, kill leader to next acknowledged write): **median ~520 ms** over 5 runs (election timeout 300–600 ms)
 - Sanity check: when reads skipped ReadIndex, the checker flagged the history as non-linearizable straight away
+
+GitHub Actions runs `go vet`, `go test -race`, and a 10-history linearizability check on every push and pull request (`.github/workflows/ci.yml`).
